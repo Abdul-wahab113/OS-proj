@@ -132,3 +132,30 @@ Concurrent writing test:
 - Final buffer state: 0 bytes.
 
 Driver statistics were successfully verified.
+
+## VMware Network Connectivity Issue
+
+Problem:
+GitHub push failed because the virtual machine
+had no network connectivity.
+
+Diagnosis:
+- Ethernet interface ens33 had NO-CARRIER.
+- No IP address or default gateway was assigned.
+- The Intel E1000 kernel driver was correctly loaded.
+- VMware networking services were not running.
+
+Solution:
+- Started VMware networking services on Windows.
+- Restarted NetworkManager inside Ubuntu.
+- Reconnected the ens33 network interface.
+
+Verified results:
+- Ethernet carrier: 1
+- DHCP address assigned successfully.
+- Internet connectivity restored.
+- Zero packet loss during connectivity testing.
+- GitHub domain resolution successful.
+- Project successfully pushed to GitHub.
+
+No kernel recompilation was required.
