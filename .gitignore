@@ -1,0 +1,26 @@
+# Compiled kernel module artifacts
+*.o
+*.ko
+*.mod
+*.mod.c
+*.cmd
+Module.symvers
+modules.order
+.tmp_versions/
+
+# Compiled user-space tests
+/tests/syscalltest
+/tests/schedtest
+/tests/memtest
+/tests/devtest
+
+# Submission binaries
+/build/
+
+# Raw compilation logs
+/kernel_build.log
+
+# Temporary files
+*.tmp
+*.swp
+*~
