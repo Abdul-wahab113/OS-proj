@@ -1,0 +1,913 @@
+===== CLOUDOS KERNEL VERIFICATION =====
+و 18:53:57 PKT ت 17 دسمبر 2026
+
+===== KERNEL VERSION =====
+6.6.30-G3-cloudos
+
+===== BOOT BANNER =====
+[    0.000000] ========================================
+[    0.000000] Welcome to CloudOS - Group 3
+[    0.000000] Abdul Wahab - 242828
+[    0.000000] Ammar       - 243347
+[    0.000000] Haseeb      - 242798
+[    0.000000] Customized Linux Operating System
+[    0.000000] ========================================
+[    0.000000] Command line: BOOT_IMAGE=/boot/vmlinuz-6.6.30-G3-cloudos root=UUID=7998fe24-0e46-446b-83e7-5501ad40e470 ro find_preseed=/preseed.cfg auto noprompt priority=critical locale=en_US quiet splash
+
+===== ROUND ROBIN TIME SLICE =====
+200
+========================================
+       CloudOS System Call Test
+========================================
+
+[TEST 1] Process Information
+PID:               3236
+Parent PID:        2949
+Process Name:      syscalltest
+Priority:          120
+Nice Value:        0
+Scheduling Policy: 0
+Result: PASSED
+
+[TEST 2] Group Information
+Group Number:      3
+RR Time Slice:     200 ms
+Memory Threshold:  88 MB
+Device Buffer:     4096 bytes
+Result: PASSED
+
+[TEST 3] NULL Pointer Validation
+Error correctly returned: EINVAL
+Result: PASSED
+
+[TEST 4] Invalid Address Validation
+Error correctly returned: EFAULT
+Result: PASSED
+
+========================================
+       ALL 4 TESTS PASSED
+========================================
+
+===== SCHEDULER MODULE TEST =====
+و 19:02:31 PKT ت 17 دسمبر 2026
+schedinfo              12288  0
+CloudOS Group 3 - Process Scheduler
+Default RR Time Slice: 200 ms
+
+PID      NAME               NICE   POLICY     VOLUNTARY_CS     INVOLUNTARY_CS  
+1        systemd            0      NORMAL     3605             897             
+2        kthreadd           0      NORMAL     243              0               
+3        pool_workqueue_    0      NORMAL     3                0               
+4        kworker/R-rcu_g    -20    NORMAL     2                0               
+5        kworker/R-rcu_p    -20    NORMAL     2                0               
+6        kworker/R-slub_    -20    NORMAL     2                0               
+7        kworker/R-netns    -20    NORMAL     2                0               
+8        kworker/0:0        0      NORMAL     3072             6               
+10       kworker/0:1        0      NORMAL     1236             107             
+12       kworker/R-mm_pe    -20    NORMAL     2                0               
+13       rcu_tasks_kthre    0      NORMAL     2                0               
+14       rcu_tasks_rude_    0      NORMAL     2                0               
+15       rcu_tasks_trace    0      NORMAL     2                0               
+16       ksoftirqd/0        0      NORMAL     2112             43              
+17       rcu_preempt        0      NORMAL     17245            1               
+18       migration/0        0      FIFO       254              0               
+19       idle_inject/0      0      FIFO       3                0               
+20       cpuhp/0            0      NORMAL     13               0               
+21       cpuhp/1            0      NORMAL     12               0               
+22       idle_inject/1      0      FIFO       3                0               
+23       migration/1        0      FIFO       271              0               
+24       ksoftirqd/1        0      NORMAL     2222             55              
+26       kworker/1:0H       -20    NORMAL     4                0               
+27       cpuhp/2            0      NORMAL     12               0               
+28       idle_inject/2      0      FIFO       3                0               
+29       migration/2        0      FIFO       281              0               
+30       ksoftirqd/2        0      NORMAL     1753             47              
+31       kworker/2:0        0      NORMAL     391              26              
+33       cpuhp/3            0      NORMAL     12               0               
+34       idle_inject/3      0      FIFO       3                0               
+35       migration/3        0      FIFO       304              0               
+36       ksoftirqd/3        0      NORMAL     1623             34              
+39       kdevtmpfs          0      NORMAL     209              1               
+40       kworker/R-inet_    -20    NORMAL     2                0               
+42       kauditd            0      NORMAL     43               11              
+46       khungtaskd         0      NORMAL     7                0               
+47       oom_reaper         0      NORMAL     2                0               
+49       kworker/R-write    -20    NORMAL     2                0               
+50       kcompactd0         0      NORMAL     1414             0               
+51       ksmd               5      NORMAL     2                0               
+52       khugepaged         19     NORMAL     2                0               
+53       kworker/R-kinte    -20    NORMAL     2                0               
+54       kworker/R-kbloc    -20    NORMAL     2                0               
+57       kworker/R-tpm_d    -20    NORMAL     2                0               
+58       kworker/R-ata_s    -20    NORMAL     2                0               
+59       kworker/R-md       -20    NORMAL     2                0               
+60       kworker/R-md_bi    -20    NORMAL     2                0               
+61       kworker/R-edac-    -20    NORMAL     2                0               
+62       kworker/R-devfr    -20    NORMAL     2                0               
+63       watchdogd          0      FIFO       2                0               
+64       kworker/0:1H       -20    NORMAL     998              42              
+65       kswapd0            0      NORMAL     3                0               
+66       ecryptfs-kthrea    0      NORMAL     2                0               
+67       kworker/R-kthro    -20    NORMAL     2                0               
+68       irq/24-pciehp      0      FIFO       2                1               
+69       irq/25-pciehp      0      FIFO       2                0               
+70       irq/26-pciehp      0      FIFO       2                1               
+71       irq/27-pciehp      0      FIFO       2                1               
+72       irq/28-pciehp      0      FIFO       2                1               
+73       irq/29-pciehp      0      FIFO       2                0               
+74       irq/30-pciehp      0      FIFO       2                1               
+75       irq/31-pciehp      0      FIFO       2                1               
+76       irq/32-pciehp      0      FIFO       2                1               
+77       irq/33-pciehp      0      FIFO       2                0               
+78       irq/34-pciehp      0      FIFO       2                1               
+79       irq/35-pciehp      0      FIFO       2                1               
+80       irq/36-pciehp      0      FIFO       2                1               
+81       irq/37-pciehp      0      FIFO       2                0               
+82       irq/38-pciehp      0      FIFO       2                1               
+83       irq/39-pciehp      0      FIFO       2                1               
+84       irq/40-pciehp      0      FIFO       2                1               
+85       irq/41-pciehp      0      FIFO       2                0               
+86       irq/42-pciehp      0      FIFO       2                1               
+87       irq/43-pciehp      0      FIFO       2                1               
+88       irq/44-pciehp      0      FIFO       2                1               
+89       irq/45-pciehp      0      FIFO       2                0               
+90       irq/46-pciehp      0      FIFO       2                1               
+91       irq/47-pciehp      0      FIFO       2                1               
+92       irq/48-pciehp      0      FIFO       2                1               
+93       irq/49-pciehp      0      FIFO       2                0               
+94       irq/50-pciehp      0      FIFO       2                1               
+95       irq/51-pciehp      0      FIFO       2                1               
+96       irq/52-pciehp      0      FIFO       2                1               
+97       irq/53-pciehp      0      FIFO       2                0               
+98       irq/54-pciehp      0      FIFO       2                1               
+99       irq/55-pciehp      0      FIFO       2                1               
+100      kworker/R-acpi_    -20    NORMAL     2                0               
+101      scsi_eh_0          0      NORMAL     4                0               
+102      kworker/R-scsi_    -20    NORMAL     2                0               
+103      scsi_eh_1          0      NORMAL     4                0               
+104      kworker/R-scsi_    -20    NORMAL     2                0               
+105      kworker/R-vfio-    -20    NORMAL     2                0               
+107      kworker/R-mld      -20    NORMAL     2                0               
+108      kworker/3:1H       -20    NORMAL     703              44              
+109      kworker/R-ipv6_    -20    NORMAL     2                0               
+117      kworker/R-kstrp    -20    NORMAL     2                0               
+119      kworker/u257:0     -20    NORMAL     2                0               
+123      kworker/R-charg    -20    NORMAL     2                0               
+171      kworker/1:1H       -20    NORMAL     945              49              
+174      kworker/R-mpt_p    -20    NORMAL     2                0               
+175      kworker/R-mpt/0    -20    NORMAL     2                0               
+184      scsi_eh_2          0      NORMAL     43               1               
+185      kworker/R-scsi_    -20    NORMAL     2                0               
+186      scsi_eh_3          0      NORMAL     57               4               
+187      kworker/R-scsi_    -20    NORMAL     2                0               
+188      scsi_eh_4          0      NORMAL     27               2               
+189      kworker/R-scsi_    -20    NORMAL     2                0               
+190      scsi_eh_5          0      NORMAL     26               0               
+191      kworker/R-scsi_    -20    NORMAL     2                0               
+192      scsi_eh_6          0      NORMAL     25               0               
+193      kworker/R-scsi_    -20    NORMAL     2                0               
+194      scsi_eh_7          0      NORMAL     26               2               
+195      kworker/R-scsi_    -20    NORMAL     2                0               
+196      scsi_eh_8          0      NORMAL     25               0               
+197      kworker/R-scsi_    -20    NORMAL     2                0               
+198      scsi_eh_9          0      NORMAL     25               0               
+199      kworker/R-scsi_    -20    NORMAL     2                0               
+200      scsi_eh_10         0      NORMAL     26               1               
+201      kworker/R-scsi_    -20    NORMAL     2                0               
+202      scsi_eh_11         0      NORMAL     25               0               
+203      kworker/R-scsi_    -20    NORMAL     2                0               
+204      scsi_eh_12         0      NORMAL     25               0               
+205      kworker/R-scsi_    -20    NORMAL     2                0               
+206      scsi_eh_13         0      NORMAL     25               0               
+207      kworker/R-scsi_    -20    NORMAL     2                0               
+208      scsi_eh_14         0      NORMAL     25               0               
+209      kworker/R-scsi_    -20    NORMAL     2                0               
+210      scsi_eh_15         0      NORMAL     25               0               
+211      kworker/R-scsi_    -20    NORMAL     2                0               
+212      scsi_eh_16         0      NORMAL     26               1               
+213      kworker/R-scsi_    -20    NORMAL     2                0               
+214      scsi_eh_17         0      NORMAL     26               1               
+215      kworker/R-scsi_    -20    NORMAL     2                0               
+216      scsi_eh_18         0      NORMAL     26               1               
+217      kworker/R-scsi_    -20    NORMAL     2                0               
+218      scsi_eh_19         0      NORMAL     25               0               
+219      kworker/R-scsi_    -20    NORMAL     2                0               
+220      scsi_eh_20         0      NORMAL     25               0               
+221      kworker/R-scsi_    -20    NORMAL     2                0               
+222      scsi_eh_21         0      NORMAL     25               0               
+223      kworker/R-scsi_    -20    NORMAL     2                0               
+224      scsi_eh_22         0      NORMAL     25               0               
+225      kworker/R-scsi_    -20    NORMAL     2                0               
+226      scsi_eh_23         0      NORMAL     27               1               
+227      kworker/R-scsi_    -20    NORMAL     2                0               
+228      scsi_eh_24         0      NORMAL     24               0               
+229      kworker/R-scsi_    -20    NORMAL     2                0               
+230      scsi_eh_25         0      NORMAL     25               0               
+231      kworker/R-scsi_    -20    NORMAL     2                0               
+232      scsi_eh_26         0      NORMAL     25               1               
+233      kworker/R-scsi_    -20    NORMAL     2                0               
+234      scsi_eh_27         0      NORMAL     26               1               
+235      kworker/R-scsi_    -20    NORMAL     2                0               
+236      scsi_eh_28         0      NORMAL     24               0               
+237      kworker/R-scsi_    -20    NORMAL     2                0               
+238      scsi_eh_29         0      NORMAL     24               0               
+239      kworker/R-scsi_    -20    NORMAL     2                0               
+240      scsi_eh_30         0      NORMAL     24               0               
+241      kworker/R-scsi_    -20    NORMAL     2                0               
+242      scsi_eh_31         0      NORMAL     25               0               
+243      kworker/R-scsi_    -20    NORMAL     2                0               
+263      kworker/u256:24    0      NORMAL     2696             651             
+265      kworker/u256:26    0      NORMAL     942              51              
+268      kworker/u256:29    0      NORMAL     2432             405             
+271      scsi_eh_32         0      NORMAL     2                0               
+272      kworker/R-scsi_    -20    NORMAL     2                0               
+274      kworker/2:2H       -20    NORMAL     1110             23              
+300      jbd2/sda3-8        0      NORMAL     753              89              
+301      kworker/R-ext4-    -20    NORMAL     2                0               
+340      systemd-journal    -1     NORMAL     1601             556             
+370      vmware-vmblock-    0      NORMAL     1                0               
+375      kworker/R-ipmi-    -20    NORMAL     2                0               
+379      kworker/3:3        0      NORMAL     3779             36              
+382      irq/16-vmwgfx      0      FIFO       1609             2               
+383      kworker/R-ttm      -20    NORMAL     2                0               
+394      systemd-udevd      0      NORMAL     494              541             
+527      irq/57-vmw_vmci    0      FIFO       210              0               
+528      irq/58-vmw_vmci    0      FIFO       2                1               
+592      kworker/1:3        0      NORMAL     231              35              
+644      systemd-oomd       0      NORMAL     2924             62              
+645      kworker/R-crypt    -20    NORMAL     2                0               
+655      systemd-resolve    0      NORMAL     175              51              
+663      systemd-timesyn    0      NORMAL     67               37              
+714      kworker/3:4        0      NORMAL     829              22              
+717      VGAuthService      0      NORMAL     81               28              
+755      vmtoolsd           0      NORMAL     8276             77              
+778      kworker/2:3        0      NORMAL     3068             27              
+817      accounts-daemon    0      NORMAL     140              86              
+818      acpid              0      NORMAL     618              1               
+821      avahi-daemon       0      NORMAL     441              32              
+822      cron               0      NORMAL     21               11              
+825      dbus-daemon        0      NORMAL     3370             1143            
+826      NetworkManager     0      NORMAL     1107             487             
+835      irqbalance         0      NORMAL     77               16              
+836      networkd-dispat    0      NORMAL     133              138             
+839      polkitd            0      NORMAL     2168             1713            
+846      power-profiles-    0      NORMAL     61               21              
+851      rsyslogd           0      NORMAL     25               8               
+856      snapd              0      NORMAL     507              301             
+858      switcheroo-cont    0      NORMAL     18               17              
+867      systemd-logind     0      NORMAL     689              185             
+870      udisksd            0      NORMAL     162              76              
+874      wpa_supplicant     0      NORMAL     100              10              
+881      avahi-daemon       0      NORMAL     3                0               
+885      ModemManager       0      NORMAL     153              121             
+918      cupsd              0      NORMAL     101              59              
+928      unattended-upgr    0      NORMAL     77               93              
+937      kworker/1:4        0      NORMAL     2581             27              
+949      gdm3               0      NORMAL     114              88              
+972      cups-browsed       0      NORMAL     241              27              
+996      kerneloops         0      NORMAL     18               1               
+1005     kerneloops         0      NORMAL     18               0               
+1050     rtkit-daemon       1      NORMAL     64               25              
+1244     upowerd            0      NORMAL     99               15              
+1315     packagekitd        0      NORMAL     150              46              
+1490     colord             0      NORMAL     108              104             
+1514     kworker/3:2H       -20    NORMAL     321              0               
+1855     gdm-session-wor    0      NORMAL     59               5               
+1867     systemd            0      NORMAL     274              326             
+1868     (sd-pam)           0      NORMAL     1                0               
+1874     pipewire           -11    NORMAL     257              35              
+1875     pipewire-media-    0      NORMAL     262              20              
+1876     pulseaudio         -11    NORMAL     329              143             
+1886     dbus-daemon        0      NORMAL     3422             643             
+1892     gnome-keyring-d    0      NORMAL     209              26              
+1897     gvfsd              0      NORMAL     113              37              
+1903     gvfsd-fuse         0      NORMAL     2                0               
+1922     xdg-document-po    0      NORMAL     268              8               
+1928     tracker-miner-f    19     IDLE       470              206             
+1929     xdg-permission-    0      NORMAL     14               6               
+1936     fusermount3        0      NORMAL     2                2               
+1954     gdm-x-session      0      NORMAL     26               17              
+1956     Xorg               0      NORMAL     30822            1144            
+1963     gvfs-udisks2-vo    0      NORMAL     58               59              
+1968     gvfs-gphoto2-vo    0      NORMAL     41               5               
+1972     gvfs-mtp-volume    0      NORMAL     37               1               
+1976     gvfs-goa-volume    0      NORMAL     55               9               
+1980     goa-daemon         0      NORMAL     30               21              
+1993     goa-identity-se    0      NORMAL     14               17              
+1996     gvfs-afc-volume    0      NORMAL     43               9               
+2017     gnome-session-b    0      NORMAL     125              32              
+2119     at-spi-bus-laun    0      NORMAL     29               1               
+2125     dbus-daemon        0      NORMAL     327              16              
+2132     gnome-session-c    0      NORMAL     3                2               
+2145     gnome-session-b    0      NORMAL     251              204             
+2164     gnome-shell        0      NORMAL     19001            1692            
+2266     at-spi2-registr    0      NORMAL     1537             42              
+2278     gnome-shell-cal    0      NORMAL     82               23              
+2290     evolution-sourc    0      NORMAL     112              69              
+2340     dconf-service      0      NORMAL     11               11              
+2364     evolution-calen    0      NORMAL     193              66              
+2387     evolution-addre    0      NORMAL     69               20              
+2403     gvfsd-trash        0      NORMAL     89               30              
+2411     gjs                0      NORMAL     36               43              
+2430     sh                 0      NORMAL     5                2               
+2434     gsd-a11y-settin    0      NORMAL     43               19              
+2435     ibus-daemon        0      NORMAL     138              92              
+2436     gsd-color          0      NORMAL     408              142             
+2443     gsd-datetime       0      NORMAL     26               33              
+2446     gsd-housekeepin    0      NORMAL     48               42              
+2447     gsd-keyboard       0      NORMAL     360              106             
+2448     gsd-media-keys     0      NORMAL     422              232             
+2450     gsd-power          0      NORMAL     407              188             
+2455     gsd-print-notif    0      NORMAL     55               37              
+2460     gsd-rfkill         0      NORMAL     36               35              
+2463     ibus-memconf       0      NORMAL     18               15              
+2464     gsd-screensaver    0      NORMAL     24               19              
+2466     gsd-sharing        0      NORMAL     41               42              
+2467     gsd-smartcard      0      NORMAL     50               28              
+2470     gsd-sound          0      NORMAL     26               26              
+2474     evolution-alarm    0      NORMAL     391              669             
+2480     gsd-wacom          0      NORMAL     352              125             
+2482     ibus-extension-    0      NORMAL     342              642             
+2489     gsd-xsettings      0      NORMAL     385              152             
+2495     ibus-x11           0      NORMAL     316              217             
+2504     ibus-portal        0      NORMAL     130              8               
+2513     gsd-disk-utilit    0      NORMAL     6                12              
+2517     xdg-desktop-por    0      NORMAL     216              67              
+2535     vmtoolsd           0      NORMAL     8502             152             
+2585     gsd-printer        0      NORMAL     14               35              
+2590     xdg-desktop-por    0      NORMAL     1083             318             
+2694     gjs                0      NORMAL     58               458             
+2708     ibus-engine-sim    0      NORMAL     31               19              
+2748     gvfsd-metadata     0      NORMAL     28               8               
+2749     snapd-desktop-i    0      NORMAL     415              70              
+2837     xdg-desktop-por    0      NORMAL     348              201             
+2878     kworker/2:3H       -20    NORMAL     4                2               
+2895     gjs                0      NORMAL     1638             139             
+2904     kworker/0:2H       -20    NORMAL     5                0               
+2924     gnome-terminal     0      NORMAL     6                4               
+2926     gnome-terminal.    0      NORMAL     324              17              
+2929     gnome-terminal-    0      NORMAL     9935             49              
+2949     bash               0      NORMAL     184              10              
+2987     update-notifier    0      NORMAL     371              21              
+4154     bash               0      NORMAL     5                0               
+4155     tee                0      NORMAL     3                0               
+4159     cat                0      NORMAL     0                0               
+
+Total matching processes: 297
+========================================
+    CloudOS Group 3 - Scheduler Test
+========================================
+All workers assigned to CPU 0
+
+[TEST 1] Different Nice Values
+PID      POLICY     VALUE    CPU TIME     CPU SHARE
+4186     NORMAL     0        3.483        69.67%
+4187     NORMAL     5        1.139        22.79%
+4188     NORMAL     10       0.376        7.52%
+
+[TEST 2] Different RR Priorities
+PID      POLICY     VALUE    CPU TIME     CPU SHARE
+PID 4189: RR interval = 200.00 ms
+PID 4190: RR interval = 200.00 ms
+PID 4191: RR interval = 200.00 ms
+4191     RR         30       4.800        95.99%
+4190     RR         20       0.000        0.00%
+4189     RR         10       0.000        0.00%
+
+[TEST 3] Equal RR Priorities
+PID      POLICY     VALUE    CPU TIME     CPU SHARE
+PID 4192: RR interval = 200.00 ms
+PID 4194: RR interval = 200.00 ms
+PID 4193: RR interval = 200.00 ms
+4194     RR         20       1.613        32.25%
+4193     RR         20       1.597        31.95%
+4192     RR         20       1.590        31.81%
+
+========================================
+SCHEDULER TESTS COMPLETED
+========================================
+========================================
+      CloudOS Memory Management Test
+========================================
+Test process PID: 4543
+Allocation step: 32 MB
+Group threshold: 88 MB
+
+===== BASELINE =====
+CloudOS Group 3 - Memory Management
+========================================
+Total RAM: 8104996 KB
+Free RAM: 6198232 KB
+Memory threshold: 88 MB
+
+===== PROCESS MEMORY =====
+PID: 4543
+Process name: memtest
+Virtual memory: 2772 KB
+Resident pages: 352
+Resident memory: 1408 KB
+Memory areas: 22
+Minor page faults: 95
+Major page faults: 0
+Threshold status: NORMAL
+
+========================================
+STEP 1: 32 MB allocated and touched
+========================================
+CloudOS Group 3 - Memory Management
+========================================
+Total RAM: 8104996 KB
+Free RAM: 6172276 KB
+Memory threshold: 88 MB
+
+===== PROCESS MEMORY =====
+PID: 4543
+Process name: memtest
+Virtual memory: 35540 KB
+Resident pages: 8544
+Resident memory: 34176 KB
+Memory areas: 23
+Minor page faults: 8287
+Major page faults: 0
+Threshold status: NORMAL
+
+========================================
+STEP 2: 64 MB allocated and touched
+========================================
+CloudOS Group 3 - Memory Management
+========================================
+Total RAM: 8104996 KB
+Free RAM: 6139516 KB
+Memory threshold: 88 MB
+
+===== PROCESS MEMORY =====
+PID: 4543
+Process name: memtest
+Virtual memory: 68308 KB
+Resident pages: 16736
+Resident memory: 66944 KB
+Memory areas: 23
+Minor page faults: 16479
+Major page faults: 0
+Threshold status: NORMAL
+
+========================================
+STEP 3: 96 MB allocated and touched
+========================================
+CloudOS Group 3 - Memory Management
+========================================
+Total RAM: 8104996 KB
+Free RAM: 6106756 KB
+Memory threshold: 88 MB
+
+===== PROCESS MEMORY =====
+PID: 4543
+Process name: memtest
+Virtual memory: 101076 KB
+Resident pages: 24928
+Resident memory: 99712 KB
+Memory areas: 23
+Minor page faults: 24671
+Major page faults: 0
+Threshold status: EXCEEDED
+
+========================================
+STEP 4: 128 MB allocated and touched
+========================================
+CloudOS Group 3 - Memory Management
+========================================
+Total RAM: 8104996 KB
+Free RAM: 6073996 KB
+Memory threshold: 88 MB
+
+===== PROCESS MEMORY =====
+PID: 4543
+Process name: memtest
+Virtual memory: 133844 KB
+Resident pages: 33120
+Resident memory: 132480 KB
+Memory areas: 23
+Minor page faults: 32863
+Major page faults: 0
+Threshold status: EXCEEDED
+
+===== AFTER MEMORY RELEASE =====
+CloudOS Group 3 - Memory Management
+========================================
+Total RAM: 8104996 KB
+Free RAM: 6201396 KB
+Memory threshold: 88 MB
+
+===== PROCESS MEMORY =====
+PID: 4543
+Process name: memtest
+Virtual memory: 2772 KB
+Resident pages: 377
+Resident memory: 1508 KB
+Memory areas: 22
+Minor page faults: 32863
+Major page faults: 0
+Threshold status: NORMAL
+
+MEMORY TEST COMPLETED
+[  611.822036] CloudOS: Scheduler module loaded
+[  611.822038] CloudOS: Created /proc/schedinfo_g3
+[  945.139846] CloudOS: Memory module loaded
+[  945.139851] CloudOS: Memory threshold = 88 MB
+[ 1000.228081] CloudOS: PID 4543 (memtest) exceeds 88 MB memory threshold. RSS=99712 KB
+[ 1001.250754] CloudOS: PID 4543 (memtest) exceeds 88 MB memory threshold. RSS=132480 KB
+========================================
+     CloudOS Device Driver Test
+========================================
+
+[TEST 1] Device Open
+PASSED
+
+[TEST 2] Clear Buffer IOCTL
+Buffered bytes: 0
+PASSED
+
+[TEST 3] Write Operation
+Written: Hello CloudOS!
+Buffered bytes: 14
+PASSED
+
+[TEST 4] Read Operation
+Received: Hello CloudOS!
+PASSED
+
+[TEST 5] Empty Buffer Validation
+EAGAIN returned correctly
+PASSED
+
+[TEST 6] Concurrent Process Writing
+Concurrent buffered bytes: 880
+
+Combined buffer contents:
+Process 1: Message 00
+Process 2: Message 00
+Process 1: Message 01
+Process 2: Message 01
+Process 2: Message 02
+Process 1: Message 02
+Process 2: Message 03
+Process 1: Message 03
+Process 2: Message 04
+Process 1: Message 04
+Process 1: Message 05
+Process 2: Message 05
+Process 2: Message 06
+Process 1: Message 06
+Process 2: Message 07
+Process 1: Message 07
+Process 2: Message 08
+Process 1: Message 08
+Process 2: Message 09
+Process 1: Message 09
+Process 1: Message 10
+Process 2: Message 10
+Process 1: Message 11
+Process 2: Message 11
+Process 1: Message 12
+Process 2: Message 12
+Process 2: Message 13
+Process 1: Message 13
+Process 2: Message 14
+Process 1: Message 14
+Process 1: Message 15
+Process 2: Message 15
+Process 1: Message 16
+Process 2: Message 16
+Process 1: Message 17
+Process 2: Message 17
+Process 1: Message 18
+Process 2: Message 18
+Process 1: Message 19
+Process 2: Message 19
+
+Expected messages: 40
+Received messages: 40
+No missing or corrupted messages
+PASSED
+
+[TEST 7] Final Buffer State
+Buffered bytes: 0
+PASSED
+
+========================================
+     ALL 7 DEVICE TESTS PASSED
+========================================
+
+===== DEVICE DRIVER STATISTICS =====
+و 19:16:15 PKT ت 17 دسمبر 2026
+crw------- 1 root root 237, 0 دسمبر  17 19:11 /dev/group3
+group_dev              16384  0
+CloudOS Group 3 - Device Statistics
+Buffer capacity: 4096 bytes
+Buffered bytes: 0
+Total opens: 9
+Total releases: 9
+Total bytes written: 957
+Total bytes read: 957
+
+===== FINAL CLOUDOS VERIFICATION =====
+و 19:18:57 PKT ت 17 دسمبر 2026
+
+Kernel Version:
+6.6.30-G3-cloudos
+
+Round Robin Time Slice:
+200
+
+Loaded Custom Modules:
+group_dev              16384  0
+memstat                16384  0
+schedinfo              12288  0
+
+Custom Kernel Interfaces:
+-r--r--r-- 1 root root 0 دسمبر  17 19:00 /proc/schedinfo_g3
+-rw------- 1 root root 0 دسمبر  17 19:07 /proc/memstat_g3
+-r--r--r-- 1 root root 0 دسمبر  17 19:11 /proc/group3_stats
+crw------- 1 root root 237, 0 دسمبر  17 19:11 /dev/group3
+
+Device Statistics:
+CloudOS Group 3 - Device Statistics
+Buffer capacity: 4096 bytes
+Buffered bytes: 0
+Total opens: 14
+Total releases: 14
+Total bytes written: 1886
+Total bytes read: 1886
+
+===== COMPLETE CLOUDOS TEST SUITE =====
+و 19:21:30 PKT ت 17 دسمبر 2026
+========================================
+       CloudOS System Call Test
+========================================
+
+[TEST 1] Process Information
+PID:               5119
+Parent PID:        5116
+Process Name:      syscalltest
+Priority:          120
+Nice Value:        0
+Scheduling Policy: 0
+Result: PASSED
+
+[TEST 2] Group Information
+Group Number:      3
+RR Time Slice:     200 ms
+Memory Threshold:  88 MB
+Device Buffer:     4096 bytes
+Result: PASSED
+
+[TEST 3] NULL Pointer Validation
+Error correctly returned: EINVAL
+Result: PASSED
+
+[TEST 4] Invalid Address Validation
+Error correctly returned: EFAULT
+Result: PASSED
+
+========================================
+       ALL 4 TESTS PASSED
+========================================
+========================================
+    CloudOS Group 3 - Scheduler Test
+========================================
+All workers assigned to CPU 0
+
+[TEST 1] Different Nice Values
+PID      POLICY     VALUE    CPU TIME     CPU SHARE
+5125     NORMAL     10       0.375        7.49%
+5124     NORMAL     5        1.140        22.79%
+5123     NORMAL     0        3.484        69.68%
+
+[TEST 2] Different RR Priorities
+PID      POLICY     VALUE    CPU TIME     CPU SHARE
+PID 5126: RR interval = 200.00 ms
+PID 5128: RR interval = 200.00 ms
+PID 5127: RR interval = 200.00 ms
+5128     RR         30       4.799        95.97%
+5127     RR         20       0.000        0.00%
+5126     RR         10       0.000        0.00%
+
+[TEST 3] Equal RR Priorities
+PID      POLICY     VALUE    CPU TIME     CPU SHARE
+PID 5129: RR interval = 200.00 ms
+PID 5130: RR interval = 200.00 ms
+PID 5131: RR interval = 200.00 ms
+5129     RR         20       1.607        32.15%
+5130     RR         20       1.596        31.91%
+5131     RR         20       1.596        31.91%
+
+========================================
+SCHEDULER TESTS COMPLETED
+========================================
+========================================
+      CloudOS Memory Management Test
+========================================
+Test process PID: 5134
+Allocation step: 32 MB
+Group threshold: 88 MB
+
+===== BASELINE =====
+CloudOS Group 3 - Memory Management
+========================================
+Total RAM: 8104996 KB
+Free RAM: 6155884 KB
+Memory threshold: 88 MB
+
+===== PROCESS MEMORY =====
+PID: 5134
+Process name: memtest
+Virtual memory: 2772 KB
+Resident pages: 352
+Resident memory: 1408 KB
+Memory areas: 22
+Minor page faults: 98
+Major page faults: 0
+Threshold status: NORMAL
+
+========================================
+STEP 1: 32 MB allocated and touched
+========================================
+CloudOS Group 3 - Memory Management
+========================================
+Total RAM: 8104996 KB
+Free RAM: 6129424 KB
+Memory threshold: 88 MB
+
+===== PROCESS MEMORY =====
+PID: 5134
+Process name: memtest
+Virtual memory: 35540 KB
+Resident pages: 8544
+Resident memory: 34176 KB
+Memory areas: 23
+Minor page faults: 8290
+Major page faults: 0
+Threshold status: NORMAL
+
+========================================
+STEP 2: 64 MB allocated and touched
+========================================
+CloudOS Group 3 - Memory Management
+========================================
+Total RAM: 8104996 KB
+Free RAM: 6096664 KB
+Memory threshold: 88 MB
+
+===== PROCESS MEMORY =====
+PID: 5134
+Process name: memtest
+Virtual memory: 68308 KB
+Resident pages: 16736
+Resident memory: 66944 KB
+Memory areas: 23
+Minor page faults: 16482
+Major page faults: 0
+Threshold status: NORMAL
+
+========================================
+STEP 3: 96 MB allocated and touched
+========================================
+CloudOS Group 3 - Memory Management
+========================================
+Total RAM: 8104996 KB
+Free RAM: 6063904 KB
+Memory threshold: 88 MB
+
+===== PROCESS MEMORY =====
+PID: 5134
+Process name: memtest
+Virtual memory: 101076 KB
+Resident pages: 24928
+Resident memory: 99712 KB
+Memory areas: 23
+Minor page faults: 24674
+Major page faults: 0
+Threshold status: EXCEEDED
+
+========================================
+STEP 4: 128 MB allocated and touched
+========================================
+CloudOS Group 3 - Memory Management
+========================================
+Total RAM: 8104996 KB
+Free RAM: 6031144 KB
+Memory threshold: 88 MB
+
+===== PROCESS MEMORY =====
+PID: 5134
+Process name: memtest
+Virtual memory: 133844 KB
+Resident pages: 33120
+Resident memory: 132480 KB
+Memory areas: 23
+Minor page faults: 32866
+Major page faults: 0
+Threshold status: EXCEEDED
+
+===== AFTER MEMORY RELEASE =====
+CloudOS Group 3 - Memory Management
+========================================
+Total RAM: 8104996 KB
+Free RAM: 6158832 KB
+Memory threshold: 88 MB
+
+===== PROCESS MEMORY =====
+PID: 5134
+Process name: memtest
+Virtual memory: 2772 KB
+Resident pages: 378
+Resident memory: 1512 KB
+Memory areas: 22
+Minor page faults: 32866
+Major page faults: 0
+Threshold status: NORMAL
+
+MEMORY TEST COMPLETED
+========================================
+     CloudOS Device Driver Test
+========================================
+
+[TEST 1] Device Open
+PASSED
+
+[TEST 2] Clear Buffer IOCTL
+Buffered bytes: 0
+PASSED
+
+[TEST 3] Write Operation
+Written: Hello CloudOS!
+Buffered bytes: 14
+PASSED
+
+[TEST 4] Read Operation
+Received: Hello CloudOS!
+PASSED
+
+[TEST 5] Empty Buffer Validation
+EAGAIN returned correctly
+PASSED
+
+[TEST 6] Concurrent Process Writing
+Concurrent buffered bytes: 880
+
+Combined buffer contents:
+Process 1: Message 00
+Process 2: Message 00
+Process 2: Message 01
+Process 1: Message 01
+Process 2: Message 02
+Process 1: Message 02
+Process 2: Message 03
+Process 1: Message 03
+Process 2: Message 04
+Process 1: Message 04
+Process 1: Message 05
+Process 2: Message 05
+Process 2: Message 06
+Process 1: Message 06
+Process 2: Message 07
+Process 1: Message 07
+Process 1: Message 08
+Process 2: Message 08
+Process 1: Message 09
+Process 2: Message 09
+Process 1: Message 10
+Process 2: Message 10
+Process 1: Message 11
+Process 2: Message 11
+Process 1: Message 12
+Process 2: Message 12
+Process 1: Message 13
+Process 2: Message 13
+Process 2: Message 14
+Process 1: Message 14
+Process 1: Message 15
+Process 2: Message 15
+Process 1: Message 16
+Process 2: Message 16
+Process 1: Message 17
+Process 2: Message 17
+Process 1: Message 18
+Process 2: Message 18
+Process 1: Message 19
+Process 2: Message 19
+
+Expected messages: 40
+Received messages: 40
+No missing or corrupted messages
+PASSED
+
+[TEST 7] Final Buffer State
+Buffered bytes: 0
+PASSED
+
+========================================
+     ALL 7 DEVICE TESTS PASSED
+========================================
+
+===== ALL TEST PROGRAMS COMPLETED =====
